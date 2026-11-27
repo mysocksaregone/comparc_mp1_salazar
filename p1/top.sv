@@ -141,7 +141,107 @@ module top #(
     decoder u_decoder(
         .i_inst (ir),
         .op_code (),
-        .dest_reg (dest_reg)
-    )
+        .dest_reg (dest_reg),
+        .funct3 (funct3),
+        .rs1 (rs1),
+        .rs2 (rs2),
+        .funct7 (funct7),
+        .is_alu (is_alu),
+        .is_alui (is_alui),
+        .is_load (is_load),
+        .is_store (is_store),
+        .is_branch (is_branch),
+        .is_jal (is_jal),
+        .is_jalr (is_jalr),
+        .is_lui (is_lui),
+        .is_auipc (is_auipc),
+        .is_fence (is_fence)
+    );
+
+    // sign extension unit instance
+    sign_extension_unit u_seu(
+        .i_inst (ir),
+        .o_imm_extended (imm)
+    );
+
+    // control unit instance
+    control_unit u_control_unit(
+        .clk (clk),
+        .rst (rst),
+        .is_alu (is_alu),
+        .is_alui (is_alui),
+        .is_load (is_load),
+        .is_store (is_store),
+        .is_branch (is_branch),
+        .is_jal (is_jal),
+        .is_jalr (is_jalr),
+        .is_lui (is_lui),
+        .is_auipc (is_auipc),
+        .is_fence (is_fence),
+        .funct3 (funct3),
+        .funct7 (funct7),
+        .ir_write (ir_write),
+        .pc_write (pc_write),
+        .alu_src_a (alu_src_a),
+        .alu_src_b (alu_src_b),
+        .alu_op (alu_op),
+        .branch (branch),
+        .branch_opcode (branch_opcode),
+        .result_mux (result_mux),
+        .reg_write (reg_write),
+        .mem_write (mem_write)
+    );
+
+    // register file instance
+    register_file u_reg (
+        .clk (clk),
+        .rst (rst),
+        .we (we),
+        .dest_reg_addr (dest_reg),
+        .dest_reg_data (wb_data),
+        .i_rs1_addr (rs1),
+        .i_rs2_addr (rs2),
+        .o_rs1 (rs1_data),
+        .o_rs2 (rs2_data)
+    );
+
+    // ALU instance
+    alu u_alu(
+        .i_alu_op (alu_op),
+        .i_a (alu_a),
+        .i_b (alu_b),
+        .o_c (alu_out)
+    );
+
+    // branch unit
+    branch_unit u_bu (
+        .i_branch (branch),
+        .i_branch_op (branch_opcode),
+        .i_a (rs1_data),
+        .i_b (rs2_data),
+        .o_branch (branch_taken)
+    );
+
+    // memory unit
+    memory u_mem (
+        .clk (clk),
+        .funct3 (funct3),
+        .dmem_wren (mem_write),
+
+        // data address --> alu result
+        .dmem_address (alu_reg),
+        .dmem_data_in (rs2_data),
+
+        // instruction address
+        .imem_address (pc),
+        .imem_data_out (imem_data_out),
+        .dmem_data_out (dmem_data_out),
+
+        .rst (rst),
+        .led (pwm_LED),
+        .red (pwm_RED),
+        .green (pwm_GREEN),
+        .blue (pwm_BLUE)
+    );
 
 endmodule
