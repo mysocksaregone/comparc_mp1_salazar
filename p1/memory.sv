@@ -24,7 +24,7 @@
 // can be accessed through the data memory ports.
 
 module memory #(
-    parameter IMEM_INIT_FILE_PREFIX = "", 
+    parameter IMEM_INIT_FILE_PREFIX = "rv32i_test", 
     parameter DMEM_INIT_FILE_PREFIX = "", 
     parameter CLK_FREQ = 12000000
 )(

@@ -13,7 +13,7 @@
 `define OP_FENCE 7'b0001111 // NOP, do nothing
 
 module decoder (
-    input logic [`INSTRUCTION_WIDTH] i_inst,
+    input logic [`INSTRUCTION_WIDTH-1:0] i_inst,
 
     // opcode, bits 6:0
     output logic [6:0] op_code,
@@ -52,15 +52,15 @@ module decoder (
     assign rs2 = i_inst[24:20];
     assign funct7 = i_inst[31:25];
 
-    assign is_alu = (opcode == `OP_ALU);
-    assign is_alui = (opcode == `OP_ALUI);
-    assign is_load = (opcode == `OP_LOAD);
-    assign is_store = (opcode == `OP_STORE);
-    assign is_branch = (opcode == `OP_BRANCH);
-    assign is_jal = (opcode == `OP_JAL);
-    assign is_jalr = (opcode == `OP_JALR);
-    assign is_lui = (opcode == `OP_LUI);
-    assign is_auipc = (opcode == `OP_AUIPC);
-    assign is_fence = (opcode == `OP_FENCE);
+    assign is_alu = (op_code == `OP_ALU);
+    assign is_alui = (op_code == `OP_ALUI);
+    assign is_load = (op_code == `OP_LOAD);
+    assign is_store = (op_code == `OP_STORE);
+    assign is_branch = (op_code == `OP_BRANCH);
+    assign is_jal = (op_code == `OP_JAL);
+    assign is_jalr = (op_code == `OP_JALR);
+    assign is_lui = (op_code == `OP_LUI);
+    assign is_auipc = (op_code == `OP_AUIPC);
+    assign is_fence = (op_code == `OP_FENCE);
 
 endmodule

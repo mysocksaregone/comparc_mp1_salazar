@@ -88,7 +88,7 @@ module control_unit(
                       is_jal | is_jalr | is_lui | is_auipc | is_fence;
 
     // includes everything except store, branch, and fence
-    assign writes_reg = is_alu | is_alui | is_load | is_jal | is_jalr | 
+    assign writes_reg = is_alu | is_alui | is_load | is_jal | is_jalr |
                         is_lui | is_auipc | is_fence;
 
     // state register advances on each clock edge

@@ -1,7 +1,14 @@
-// instantiate and connect every block
+`include "ALU.sv"
+`include "branch_unit.sv"
+`include "control_unit.sv"
+`include "decoder.sv"
+`include "memory.sv"
+`include "register_file.sv"
+`include "sign_extension_unit.sv"
 
+// instantiate and connect every block
 module top #(
-    parameter IMEM_INIT_FILE_PREFIX = "",
+    parameter IMEM_INIT_FILE_PREFIX = "rv32i_test",
     parameter CLK_FREQ = 12000000
 )(
     input logic clk,
@@ -78,7 +85,7 @@ module top #(
     // control unit outputs
     logic ir_write;
     logic pc_write;
-    logic alu_src_a;
+    logic [1:0] alu_src_a;
     logic alu_src_b;
     logic [5:0] alu_op;
     logic branch;
@@ -128,7 +135,7 @@ module top #(
             2'b00: wb_data = alu_reg;
             2'b01: wb_data = pc_plus4;
             2'b10: wb_data = dmem_data_out;
-            default: wb_Data = alu_reg;
+            default: wb_data = alu_reg;
         endcase
     end
 
@@ -206,7 +213,7 @@ module top #(
     );
 
     // ALU instance
-    alu u_alu(
+    ALU u_alu(
         .i_alu_op (alu_op),
         .i_a (alu_a),
         .i_b (alu_b),
@@ -237,7 +244,7 @@ module top #(
         .imem_data_out (imem_data_out),
         .dmem_data_out (dmem_data_out),
 
-        .rst (rst),
+        .reset (rst),
         .led (pwm_LED),
         .red (pwm_RED),
         .green (pwm_GREEN),

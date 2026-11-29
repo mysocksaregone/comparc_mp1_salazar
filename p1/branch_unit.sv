@@ -23,7 +23,7 @@ module branch_unit(
 
         case (i_branch_op)
 
-            `BRANCH_BEQ: o_branch = (i_rs1 == i_b);
+            `BRANCH_BEQ: o_branch = (i_a == i_b);
             `BRANCH_BLT: o_branch = ($signed(i_a) < $signed(i_b));
             `BRANCH_BLTU: o_branch = (i_a < i_b);
             `BRANCH_BNE: o_branch = (i_a != i_b);
