@@ -4,7 +4,7 @@
 module top_tb;
 
     logic clk = 0;
-    logic rst = 0;
+    logic rst = 1;
     logic LED, RGB_R, RGB_G, RGB_B;
 
 

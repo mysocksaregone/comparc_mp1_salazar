@@ -35,7 +35,7 @@ module top #(
     logic [31:0] pc_plus4;
 
     // the address the pc loads next. depends on branch
-    logic [31:0] nextpc;
+    logic [31:0] next_pc;
 
     logic [31:0] imem_data_out;
     logic [31:0] dmem_data_out;
@@ -203,7 +203,7 @@ module top #(
     register_file u_reg (
         .clk (clk),
         .rst (rst),
-        .we (we),
+        .we (reg_write),
         .dest_reg_addr (dest_reg),
         .dest_reg_data (wb_data),
         .i_rs1_addr (rs1),
@@ -230,7 +230,10 @@ module top #(
     );
 
     // memory unit
-    memory u_mem (
+    memory #(
+        .IMEM_INIT_FILE_PREFIX(IMEM_INIT_FILE_PREFIX),
+        .CLK_FREQ(CLK_FREQ)
+    )u_mem (
         .clk (clk),
         .funct3 (funct3),
         .dmem_wren (mem_write),
@@ -244,7 +247,7 @@ module top #(
         .imem_data_out (imem_data_out),
         .dmem_data_out (dmem_data_out),
 
-        .reset (rst),
+        .reset (),
         .led (pwm_LED),
         .red (pwm_RED),
         .green (pwm_GREEN),

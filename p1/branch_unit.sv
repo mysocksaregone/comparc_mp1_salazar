@@ -21,21 +21,21 @@ module branch_unit(
     always_comb begin
         o_branch = 1'b0;
 
-        case (i_branch_op)
+        if (i_branch)
+            case (i_branch_op)
 
-            `BRANCH_BEQ: o_branch = (i_a == i_b);
-            `BRANCH_BLT: o_branch = ($signed(i_a) < $signed(i_b));
-            `BRANCH_BLTU: o_branch = (i_a < i_b);
-            `BRANCH_BNE: o_branch = (i_a != i_b);
-            `BRANCH_BGE: o_branch = ($signed(i_a) >= $signed(i_b));
-            `BRANCH_BGEU: o_branch = (i_a >= i_b);
+                `BRANCH_BEQ: o_branch = (i_a == i_b);
+                `BRANCH_BLT: o_branch = ($signed(i_a) < $signed(i_b));
+                `BRANCH_BLTU: o_branch = (i_a < i_b);
+                `BRANCH_BNE: o_branch = (i_a != i_b);
+                `BRANCH_BGE: o_branch = ($signed(i_a) >= $signed(i_b));
+                `BRANCH_BGEU: o_branch = (i_a >= i_b);
 
-            // jal and jalr always jump
-            `BRANCH_JAL: o_branch = 1'b1;
+                // jal and jalr always jump
+                `BRANCH_JAL: o_branch = 1'b1;
 
-            default: o_branch = 1'b0;
-        endcase
-
+                default: o_branch = 1'b0;
+            endcase
     end
 
 endmodule

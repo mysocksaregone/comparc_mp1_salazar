@@ -89,7 +89,7 @@ module control_unit(
 
     // includes everything except store, branch, and fence
     assign writes_reg = is_alu | is_alui | is_load | is_jal | is_jalr |
-                        is_lui | is_auipc | is_fence;
+                        is_lui | is_auipc;
 
     // state register advances on each clock edge
     always_ff @(posedge clk) begin
@@ -188,6 +188,16 @@ module control_unit(
         // 10 for zero
         else if (is_lui)
             alu_src_a = 2'b10;
+    end
+
+    // ALU operand B select
+    always_comb begin
+        // default is the immediate
+        alu_src_b = 1'b1;
+
+        // alu is the only one that uses rs2
+        if (is_alu)
+            alu_src_b = 1'b0;
     end
 
     // ALU operation select

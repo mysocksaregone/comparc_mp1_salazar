@@ -3,8 +3,8 @@
 // restate opcodes
 `define OP_LUI 7'b0110111 // Load Upper Immediate (U-type)
 `define OP_AUIPC 7'b0010111 // Add Upper Immediate to PC (U-type)
-`define OP_JAL 7'b110011 // jump and Link (J-type)
-`define OP_BRANCH 7'b1101111 // Branch instructions (B-type)
+`define OP_JAL 7'b1101111 // jump and Link (J-type)
+`define OP_BRANCH 7'b1100011 // Branch instructions (B-type)
 `define OP_STORE 7'b0100011 // store instructions (S-type)
 `define OP_ALU 7'b0110011 // ALU instructions (R-type)
 `define OP_JALR 7'b1100111 // jump and link register (I-type)
