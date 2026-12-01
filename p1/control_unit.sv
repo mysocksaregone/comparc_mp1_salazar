@@ -7,7 +7,7 @@
 `define OP_ALU_OR 6'b011111
 `define OP_ALU_XOR 6'b100001
 `define OP_ALU_SLT 6'b100011 // set less than
-`define OP_ALU_SLTU 6'b100111 // set less than unsigned
+`define OP_ALU_SLTU 6'b100101 // set less than unsigned
 `define OP_ALU_SLL 6'b100111 // shift left logical
 `define OP_ALU_SRL 6'b101001 // shift right logical
 `define OP_ALU_SRA 6'b101011 // shift right arithmetic

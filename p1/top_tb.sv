@@ -8,7 +8,9 @@ module top_tb;
     logic LED, RGB_R, RGB_G, RGB_B;
 
 
-    top u0 (
+    top #(
+        .IMEM_INIT_FILE_PREFIX("led_sequence")
+        ) u0 (
         .clk            (clk),
         .rst            (rst),
         .LED            (LED),
@@ -35,18 +37,17 @@ module top_tb;
         rst <= 0;
 
         // wait until the processor is done
-        wait (u0.pc == 32'h0000108c);
+        #5_000_000
 
         // print every register to compare with expected value
-        for (int i = 0; i < 32; i++)
-            $display("x%d = %h", i, u0.u_reg.registers[i]);
+        $display("Final LED register = %h", u0.u_mem.leds);
 
         $finish;
     end
 
     // stop if the program never finishes
     initial begin
-        #100000
+        #100_000_000
         $display("TIMEOUT");
         $finish;
     end

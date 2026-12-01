@@ -8,7 +8,7 @@
 
 // instantiate and connect every block
 module top #(
-    parameter IMEM_INIT_FILE_PREFIX = "rv32i_test",
+    parameter IMEM_INIT_FILE_PREFIX = "led_blink",
     parameter CLK_FREQ = 12000000
 )(
     input logic clk,

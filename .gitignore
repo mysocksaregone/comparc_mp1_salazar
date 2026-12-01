@@ -5,3 +5,11 @@
 p1/run.log
 p1/sim.vvp
 p1/top
+p1/led_blink3.txt
+p1/led_blink1.txt
+p1/led_blink2.txt
+p1/led_blink0.txt
+p1/rv32i_test0.txt
+p1/rv32i_test1.txt
+p1/rv32i_test3.txt
+p1/rv32i_test2.txt
