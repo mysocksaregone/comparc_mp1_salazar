@@ -15,9 +15,6 @@
 module decoder (
     input logic [`INSTRUCTION_WIDTH-1:0] i_inst,
 
-    // opcode, bits 6:0
-    output logic [6:0] op_code,
-
     // destination register, bits 11:7
     output logic [4:0] dest_reg,
 
@@ -43,6 +40,8 @@ module decoder (
     output logic is_auipc, // u-type
     output logic is_fence // nothing (do nothing or NOP)
 );
+    // instantiate opcode variable
+    logic [6:0] op_code;
 
     // slice everything up depending on defined structure above
     assign op_code = i_inst[6:0];

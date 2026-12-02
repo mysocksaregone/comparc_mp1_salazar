@@ -9,10 +9,9 @@ module top_tb;
 
 
     top #(
-        .IMEM_INIT_FILE_PREFIX("led_sequence")
+        .IMEM_INIT_FILE_PREFIX("led_blink")
         ) u0 (
         .clk            (clk),
-        .rst            (rst),
         .LED            (LED),
         .RGB_R          (RGB_R),
         .RGB_G          (RGB_G),
@@ -31,10 +30,6 @@ module top_tb;
     initial begin
         $dumpfile("top.vcd");
         $dumpvars(0, top_tb);
-
-        // hold reset for 4 clock cycles
-        repeat (4) @(posedge clk);
-        rst <= 0;
 
         // wait until the processor is done
         #5_000_000

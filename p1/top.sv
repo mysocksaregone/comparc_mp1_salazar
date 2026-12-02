@@ -12,13 +12,23 @@ module top #(
     parameter CLK_FREQ = 12000000
 )(
     input logic clk,
-    input logic rst,
 
     output logic LED,
     output logic RGB_R,
     output logic RGB_G,
     output logic RGB_B
 );
+    // The board has no reset pin in the .pcf, so generate a power-on reset
+    // internally (held high for the first 15 clocks).
+    logic [3:0] rst_cnt = 4'd0;
+    logic rst;
+    assign rst = ~&rst_cnt;
+
+    always_ff @(posedge clk) begin
+        if (!(&rst_cnt))
+            rst_cnt <= rst_cnt + 4'd1;
+    end
+
     // the very start of insruction memory
     localparam [31:0] PC_RESET = 32'h00001000;
 
@@ -147,7 +157,6 @@ module top #(
     // decoder instance
     decoder u_decoder(
         .i_inst (ir),
-        .op_code (),
         .dest_reg (dest_reg),
         .funct3 (funct3),
         .rs1 (rs1),
