@@ -9,7 +9,7 @@ module top_tb;
 
 
     top #(
-        .IMEM_INIT_FILE_PREFIX("led_blink")
+        .IMEM_INIT_FILE_PREFIX("rv32i_test")
         ) u0 (
         .clk            (clk),
         .LED            (LED),
@@ -32,7 +32,11 @@ module top_tb;
         $dumpvars(0, top_tb);
 
         // wait until the processor is done
-        #5_000_000
+        wait (u0.pc == 32'h0000108c);
+        @(posedge clk);
+
+        for (int i = 0; i < 32; i++)
+            $display("x%0d = %h", i, u0.u_reg.registers[i]);
 
         // print every register to compare with expected value
         $display("Final LED register = %h", u0.u_mem.leds);
